@@ -1,6 +1,6 @@
 # CardioLens API
 
-CardioLens is a local educational demo. A Doctor can submit synthetic heart-disease assessments and review saved results. An Auditor can review aggregate model evidence and download a PDF audit report. Use synthetic inputs only.
+CardioLens is an educational demo. A Doctor can submit synthetic heart-disease assessments and review saved results. An Auditor can review aggregate model evidence and download a PDF audit report. Use synthetic inputs only.
 
 ## Local setup
 
@@ -59,6 +59,34 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) to try requests, or [check readine
 Relative paths resolve against `backend/`. Startup creates the SQLite database at `backend/data/cardiolens.db` by default. It stores synthetic assessments and audit generation timestamps across restarts.
 
 Keep the trusted `heart_model.joblib`, `model_metadata.json`, and `explanation_metadata.json` together in `backend/models/`. The formatted notebook in the project root produces the metadata exports. Both exports must reference the saved model's SHA-256. Startup checks the hashes and validates the artifact schemas before serving requests.
+
+## Deploy on Railway
+
+Connect this repository to a Railway service and configure the following settings.
+
+| Service setting | Value |
+| --- | --- |
+| Root Directory | `/backend` |
+| Builder | Railpack. It installs `requirements.txt` and reads Python 3.12 from `.python-version`. |
+| Start Command | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+| Healthcheck Path | `/api/health` |
+| Volume | Attach a new volume to this service and mount it at `/data`. |
+| Public Networking | Generate a domain to make the API reachable over HTTPS. |
+
+Set these variables in the Railway service.
+
+| Variable | Value |
+| --- | --- |
+| `JWT_SECRET` | Required. Generate a private random value of at least 32 bytes using the command in [Local setup](#local-setup). |
+| `DATABASE_PATH` | `/data/cardio.db` to persist SQLite on the mounted volume. |
+| `PORT` | Supplied automatically by Railway. |
+| `CORS_ORIGINS` | Optional. Set to the frontend's HTTPS origin if the frontend is hosted separately. Use a comma-separated list for multiple origins. |
+
+Use the bundled model and metadata paths in the configuration table above. Uvicorn startup loads the artifacts and initializes SQLite on the mounted volume, preserving existing records on restart. After deployment, request `GET /api/health` on the public domain. It returns HTTP 200 without a token when the model and database are ready.
+
+Start the deployed demo with an empty volume and submit only synthetic assessments, such as the example below. Keep local databases and real patient data out of the deployed demo.
+
+[Railway build settings](https://docs.railway.com/builds/build-configuration) · [Railpack Python settings](https://railpack.com/languages/python) · [Start command](https://docs.railway.com/deployments/start-command) · [Healthchecks](https://docs.railway.com/deployments/healthchecks) · [Volumes](https://docs.railway.com/volumes) · [Public networking](https://docs.railway.com/networking/public-networking)
 
 ## Demo accounts and routes
 
