@@ -1,0 +1,17 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+PyJWT==2.15.1
+pwdlib[argon2]==0.4.2
+python-dotenv==1.2.4
+reportlab==4.4.9
+
+# Match the notebook export; SciPy is pinned for NumPy compatibility.
+scikit-learn==1.8.0
+numpy==2.4.4
+scipy==1.17.1
+pandas==3.0.5
+joblib==1.5.3
+
+pytest==9.2.0
+httpx==0.29.0

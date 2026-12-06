@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T19:32:25.255839+00:00",
+  "model_name": "Logistic Regression",
+  "model_sha256": "747a4a1c5ef74085c0af19b3953bf1be4bb530a5072f22d697fae3c3997dd1c5",
+  "selection_metric": "training_cv_roc_auc",
+  "dataset_name": "UCI Cleveland Heart Disease",
+  "dataset_size": 303,
+  "training_samples": 242,
+  "testing_samples": 61,
+  "split_seed": 42,
+  "input_features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "class_labels": {
+    "0": "no_disease",
+    "1": "disease"
+  },
+  "cv_roc_auc": 0.9068573133790526,
+  "test_metrics": {
+    "accuracy": 0.8688524590163934,
+    "precision": 0.8125,
+    "recall": 0.9285714285714286,
+    "f1": 0.8666666666666667,
+    "roc_auc": 0.9577922077922079,
+    "false_negatives": 2,
+    "false_positives": 6
+  },
+  "confusion_matrix": {
+    "labels": [
+      0,
+      1
+    ],
+    "values": [
+      [
+        27,
+        6
+      ],
+      [
+        2,
+        26
+      ]
+    ]
+  },
+  "baseline": {
+    "model": "Majority baseline",
+    "test_metrics": {
+      "accuracy": 0.5409836065573771,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "false_negatives": 28,
+      "false_positives": 0
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "KNN",
+      "selected": false,
+      "cv_roc_auc": 0.8885144646014211,
+      "test_metrics": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8387096774193549,
+        "recall": 0.9285714285714286,
+        "f1": 0.8813559322033898,
+        "roc_auc": 0.9550865800865801,
+        "false_negatives": 2,
+        "false_positives": 5
+      }
+    },
+    {
+      "model": "Logistic Regression",
+      "selected": true,
+      "cv_roc_auc": 0.9068573133790526,
+      "test_metrics": {
+        "accuracy": 0.8688524590163934,
+        "precision": 0.8125,
+        "recall": 0.9285714285714286,
+        "f1": 0.8666666666666667,
+        "roc_auc": 0.9577922077922079,
+        "false_negatives": 2,
+        "false_positives": 6
+      }
+    },
+    {
+      "model": "SVM",
+      "selected": false,
+      "cv_roc_auc": 0.9043771043771045,
+      "test_metrics": {
+        "accuracy": 0.9180327868852459,
+        "precision": 0.896551724137931,
+        "recall": 0.9285714285714286,
+        "f1": 0.9122807017543859,
+        "roc_auc": 0.95995670995671,
+        "false_negatives": 2,
+        "false_positives": 3
+      }
+    },
+    {
+      "model": "Random Forest",
+      "selected": false,
+      "cv_roc_auc": 0.8968345663997839,
+      "test_metrics": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8620689655172413,
+        "recall": 0.8928571428571429,
+        "f1": 0.8771929824561403,
+        "roc_auc": 0.948051948051948,
+        "false_negatives": 3,
+        "false_positives": 4
+      }
+    },
+    {
+      "model": "XGBoost",
+      "selected": false,
+      "cv_roc_auc": 0.8853172190128712,
+      "test_metrics": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8620689655172413,
+        "recall": 0.8928571428571429,
+        "f1": 0.8771929824561403,
+        "roc_auc": 0.949134199134199,
+        "false_negatives": 3,
+        "false_positives": 4
+      }
+    },
+    {
+      "model": "Decision Tree",
+      "selected": false,
+      "cv_roc_auc": 0.8412964652095087,
+      "test_metrics": {
+        "accuracy": 0.8688524590163934,
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "roc_auc": 0.8712121212121212,
+        "false_negatives": 4,
+        "false_positives": 4
+      }
+    },
+    {
+      "model": "Majority baseline",
+      "selected": false,
+      "cv_roc_auc": null,
+      "test_metrics": {
+        "accuracy": 0.5409836065573771,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "false_negatives": 28,
+        "false_positives": 0
+      }
+    }
+  ],
+  "comparison_sort": "test_recall_desc",
+  "global_shap": {
+    "method": "Independent linear SHAP; grouped transformed features",
+    "units": "log_odds",
+    "reference": "training_set_transformed_mean",
+    "evaluation_samples": 61,
+    "features": [
+      {
+        "feature": "ca",
+        "mean_abs_shap": 1.1589579360622686
+      },
+      {
+        "feature": "cp",
+        "mean_abs_shap": 0.6611215352803704
+      },
+      {
+        "feature": "thal",
+        "mean_abs_shap": 0.6235500834423896
+      },
+      {
+        "feature": "sex",
+        "mean_abs_shap": 0.5633904432231072
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.5050043724594975
+      },
+      {
+        "feature": "thalach",
+        "mean_abs_shap": 0.3016793013399222
+      },
+      {
+        "feature": "exang",
+        "mean_abs_shap": 0.23912838207430814
+      },
+      {
+        "feature": "trestbps",
+        "mean_abs_shap": 0.2345487771857846
+      },
+      {
+        "feature": "oldpeak",
+        "mean_abs_shap": 0.20469893399390052
+      },
+      {
+        "feature": "restecg",
+        "mean_abs_shap": 0.19582770041726083
+      },
+      {
+        "feature": "chol",
+        "mean_abs_shap": 0.1327447137195086
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.07631337514735448
+      },
+      {
+        "feature": "fbs",
+        "mean_abs_shap": 0.05254061597390337
+      }
+    ],
+    "top_5": [
+      {
+        "feature": "ca",
+        "mean_abs_shap": 1.1589579360622686
+      },
+      {
+        "feature": "cp",
+        "mean_abs_shap": 0.6611215352803704
+      },
+      {
+        "feature": "thal",
+        "mean_abs_shap": 0.6235500834423896
+      },
+      {
+        "feature": "sex",
+        "mean_abs_shap": 0.5633904432231072
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.5050043724594975
+      }
+    ]
+  },
+  "explanation_stability": {
+    "status": "computed",
+    "method": "Top-3 feature set unchanged under one-feature perturbations",
+    "top_k": 3,
+    "perturbation_fraction_of_training_iqr": 0.05,
+    "perturbed_features": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak"
+    ],
+    "test_samples": 61,
+    "samples_with_valid_trials": 61,
+    "trials": 587,
+    "unchanged_trials": 582,
+    "stability_rate": 0.9914821124361158,
+    "acceptance_status": "not_assessed"
+  },
+  "bias_check": {
+    "metric": "positive_class_recall",
+    "sex": {
+      "groups": [
+        {
+          "group": "sex_0",
+          "sample_count": 20,
+          "positive_count": 7,
+          "true_positives": 6,
+          "recall": 0.8571428571428571,
+          "recall_ci95": [
+            0.4868721707256811,
+            0.9743203756552565
+          ],
+          "small_positive_support": true
+        },
+        {
+          "group": "sex_1",
+          "sample_count": 41,
+          "positive_count": 21,
+          "true_positives": 20,
+          "recall": 0.9523809523809523,
+          "recall_ci95": [
+            0.7733063992587743,
+            0.9915440121901737
+          ],
+          "small_positive_support": false
+        }
+      ],
+      "recall_gap": 0.09523809523809523,
+      "status": "computed",
+      "small_support_warning": true
+    },
+    "age": {
+      "groups": [
+        {
+          "group": "under_55",
+          "sample_count": 28,
+          "positive_count": 7,
+          "true_positives": 7,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.6456695649333126,
+            1.0
+          ],
+          "small_positive_support": true
+        },
+        {
+          "group": "55_and_over",
+          "sample_count": 33,
+          "positive_count": 21,
+          "true_positives": 19,
+          "recall": 0.9047619047619048,
+          "recall_ci95": [
+            0.7108586092608176,
+            0.9734812325619255
+          ],
+          "small_positive_support": false
+        }
+      ],
+      "recall_gap": 0.09523809523809523,
+      "status": "computed",
+      "small_support_warning": true
+    },
+    "age_cutoff": 55,
+    "small_positive_support_threshold": 10,
+    "max_recall_gap": 0.09523809523809523,
+    "acceptance_status": "not_assessed",
+    "limitation": "Small held-out sample; observed group gaps do not establish fairness."
+  },
+  "review_checklist": {
+    "performance_vs_baseline": {
+      "status": "above_baseline",
+      "metric": "test_recall",
+      "acceptance_status": "not_assessed"
+    },
+    "explanation_stability": {
+      "status": "computed",
+      "acceptance_status": "not_assessed"
+    },
+    "bias_by_age_and_sex": {
+      "status": "computed",
+      "acceptance_status": "not_assessed"
+    }
+  },
+  "demo_score_bands": {
+    "low_below": 0.3333333333333333,
+    "high_from": 0.6666666666666666,
+    "clinically_validated": false
+  },
+  "limitations": [
+    "Small, single-center dataset; external validation is unavailable.",
+    "Only 61 held-out records in the original split; subgroup estimates can be unstable.",
+    "Model probabilities are not established as calibrated clinical risk estimates.",
+    "SHAP describes model behavior, not causality.",
+    "Stability and bias acceptance thresholds have not been validated.",
+    "Educational use only; not a medical diagnosis."
+  ],
+  "runtime_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.4",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "xgboost": "3.2.0"
+  }
+}
