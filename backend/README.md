@@ -1,5 +1,8 @@
 # CardioLens API
 
+See the [project README](../README.md), [architecture](../docs/architecture.md),
+[user guide](../docs/user-guide.md), and [API reference](../docs/api.md).
+
 CardioLens is an educational demo. A Doctor can submit synthetic heart-disease assessments and review saved results. An Auditor can review aggregate model evidence and download a PDF audit report. Use synthetic inputs only.
 
 ## Local setup

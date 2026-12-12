@@ -1,6 +1,12 @@
+# Local configuration and Android signing material
 .env
 .env.*
 !.env.example
+key.properties
+*.jks
+*.keystore
+
+# Local Python environments and generated files
 .venv/
 venv/
 env/
@@ -9,6 +15,12 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local databases and SQLite sidecar files
 /data/
 /backend/data/
 *.db

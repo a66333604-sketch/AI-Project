@@ -39,7 +39,9 @@ def list_assessments(
 
 @router.get(
     "/{id}",
-    description="Read the saved inputs and prediction for a case owned by the current Doctor.",
+    description=(
+        "Read the saved inputs and prediction for a case owned by the current Doctor."
+    ),
     responses={
         403: {"description": "Doctor role required"},
         404: {"description": "Assessment not found"},

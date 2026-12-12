@@ -51,7 +51,9 @@ def model_info(
         audit_report = get_audit_report_status(
             get_database_path(request), metadata.model_sha256, metadata.generated_at
         )
-        return AuditorModelInfoResponse(**metadata.model_dump(), audit_report=audit_report)
+        return AuditorModelInfoResponse(
+            **metadata.model_dump(), audit_report=audit_report
+        )
     return metadata
 
 
@@ -84,7 +86,11 @@ def model_comparison(
     responses={
         200: {
             "description": "Audit report attachment",
-            "content": {"application/pdf": {"schema": {"type": "string", "format": "binary"}}},
+            "content": {
+                "application/pdf": {
+                    "schema": {"type": "string", "format": "binary"}
+                }
+            },
         },
         403: {"description": "Auditor role required"},
         500: {"description": "Report generation or recording failed"},
@@ -92,7 +98,9 @@ def model_comparison(
     },
 )
 def audit_report(
-    _auditor: AuditorUser, metadata: LoadedModelMetadata, database_path: DatabasePath
+    _auditor: AuditorUser,
+    metadata: LoadedModelMetadata,
+    database_path: DatabasePath,
 ) -> Response:
     generated_at = datetime.now(UTC).isoformat(timespec="microseconds")
     try:

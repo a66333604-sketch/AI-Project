@@ -67,6 +67,7 @@ def list_assessments(
     limit: int,
     offset: int,
 ) -> AssessmentPage:
+    # Scope every history query to the authenticated Doctor before adding filters.
     filters = ["doctor_id = ?"]
     parameters: list[int | str] = [doctor_id]
     if patient_id is not None:
